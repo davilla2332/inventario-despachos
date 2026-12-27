@@ -92,6 +92,17 @@ class InventarioApiTest {
     }
 
     @Test
+    void unaDevolucionSumaStock() throws Exception {
+        long id = crearProducto("TV-55", 20);
+
+        enviar("/api/movimientos", "{\"productoId\":" + id + ",\"tipo\":\"DEVOLUCION\",\"cantidad\":3}")
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.tipo").value("DEVOLUCION"))
+                .andExpect(jsonPath("$.stockResultante").value(23));
+        verificarStock("TV-55", 23);
+    }
+
+    @Test
     void despacharDescuentaElStockUnaSolaVez() throws Exception {
         long tv = crearProducto("TV-55", 20);
         long orden = crearOrden(linea(tv, 5));

@@ -3,7 +3,8 @@
 const $ = (selector) => document.querySelector(selector);
 
 const VIAS = { LOCAL: 'Local', TERRESTRE: 'Terrestre', AEREA: 'Aérea', MARITIMA: 'Marítima' };
-const TIPOS = { ENTRADA: 'Entrada', SALIDA: 'Salida', MERMA: 'Merma' };
+const TIPOS = { ENTRADA: 'Entrada', SALIDA: 'Salida', MERMA: 'Merma', DEVOLUCION: 'Devolución' };
+const TIPOS_QUE_SUMAN = ['ENTRADA', 'DEVOLUCION'];
 const ESTADOS = {
     PENDIENTE: ['Pendiente', 'alerta'],
     DESPACHADO: ['Despachado', 'bien'],
@@ -135,7 +136,7 @@ async function cargarMovimientos() {
         crear('td', formatoFecha.format(new Date(m.fecha)), 'sin-corte'),
         `${m.codigo} · ${m.producto}`,
         TIPOS[m.tipo],
-        crear('td', (m.tipo === 'ENTRADA' ? '+' : '−') + m.cantidad.toLocaleString('es-PA'), 'numero'),
+        crear('td', (TIPOS_QUE_SUMAN.includes(m.tipo) ? '+' : '−') + m.cantidad.toLocaleString('es-PA'), 'numero'),
         crear('td', m.stockResultante.toLocaleString('es-PA'), 'numero'),
         m.motivo || '–'
     )), 'Aún no hay movimientos.');

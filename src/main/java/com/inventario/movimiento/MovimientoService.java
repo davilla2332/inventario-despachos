@@ -37,7 +37,7 @@ public class MovimientoService {
     @Transactional
     public Movimiento registrar(Producto producto, TipoMovimiento tipo, int cantidad, String motivo) {
         switch (tipo) {
-            case ENTRADA -> producto.agregarStock(cantidad);
+            case ENTRADA, DEVOLUCION -> producto.agregarStock(cantidad);
             case SALIDA, MERMA -> producto.retirarStock(cantidad);
         }
         return movimientos.save(new Movimiento(producto, tipo, cantidad, motivo));

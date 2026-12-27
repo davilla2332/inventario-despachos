@@ -7,7 +7,7 @@ Aplicación web para controlar el stock de un almacén y los despachos a cliente
 ## Qué hace
 
 - **Productos:** crear, editar, buscar y ver cuáles tienen stock bajo.
-- **Movimientos:** entradas, salidas y mermas. Cada cambio de stock queda en un historial.
+- **Movimientos:** entradas, salidas, mermas y devoluciones. Cada cambio de stock queda en un historial.
 - **Despachos:** órdenes con varios productos, por vía local, terrestre, aérea o marítima.
 - **Todo o nada:** si falta stock de un solo producto, la orden no sale y no se descuenta ninguno.
 
@@ -63,7 +63,7 @@ Para usar otra base de datos, define las variables `DB_URL`, `DB_USER` y `DB_PAS
 | POST | `/api/productos` | Crea un producto |
 | PUT | `/api/productos/{id}` | Edita un producto |
 | GET | `/api/movimientos?productoId=1` | Últimos 100 movimientos |
-| POST | `/api/movimientos` | Registra una entrada, salida o merma |
+| POST | `/api/movimientos` | Registra una entrada, salida, merma o devolución |
 | GET | `/api/despachos` | Lista las órdenes |
 | POST | `/api/despachos` | Crea una orden |
 | POST | `/api/despachos/{id}/despachar` | Descuenta el stock y despacha |
