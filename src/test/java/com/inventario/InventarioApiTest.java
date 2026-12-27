@@ -154,6 +154,19 @@ class InventarioApiTest {
     }
 
     @Test
+    void filtraSoloLosProductosConStockBajo() throws Exception {
+        crearProducto("TV-55", 20);
+        crearProducto("LAV-18", 0);
+
+        mvc.perform(get("/api/productos").param("stockBajo", "true"))
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].codigo").value("LAV-18"));
+        mvc.perform(get("/api/productos").param("stockBajo", "true").param("buscar", "tv"))
+                .andExpect(jsonPath("$", hasSize(0)));
+        mvc.perform(get("/api/productos")).andExpect(jsonPath("$", hasSize(2)));
+    }
+
+    @Test
     void elResumenCuentaTotales() throws Exception {
         long tv = crearProducto("TV-55", 20);
         crearProducto("LAV-18", 0);

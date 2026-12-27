@@ -26,8 +26,10 @@ public class ProductoController {
     }
 
     @GetMapping
-    public List<ProductoResponse> listar(@RequestParam(defaultValue = "") String buscar) {
-        return servicio.buscar(buscar);
+    public List<ProductoResponse> listar(
+            @RequestParam(defaultValue = "") String buscar,
+            @RequestParam(defaultValue = "false") boolean stockBajo) {
+        return servicio.buscar(buscar, stockBajo);
     }
 
     @PostMapping

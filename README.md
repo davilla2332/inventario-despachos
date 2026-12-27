@@ -59,7 +59,7 @@ Para usar otra base de datos, define las variables `DB_URL`, `DB_USER` y `DB_PAS
 
 | Método | Ruta | Qué hace |
 |---|---|---|
-| GET | `/api/productos?buscar=texto` | Lista o busca productos |
+| GET | `/api/productos?buscar=texto&stockBajo=true` | Lista, busca o filtra por stock bajo |
 | POST | `/api/productos` | Crea un producto |
 | PUT | `/api/productos/{id}` | Edita un producto |
 | GET | `/api/movimientos?productoId=1` | Últimos 100 movimientos |

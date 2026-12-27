@@ -18,8 +18,8 @@ public class ProductoService {
     }
 
     @Transactional(readOnly = true)
-    public List<ProductoResponse> buscar(String texto) {
-        return productos.buscar(texto.trim()).stream().map(ProductoResponse::de).toList();
+    public List<ProductoResponse> buscar(String texto, boolean soloStockBajo) {
+        return productos.buscar(texto.trim(), soloStockBajo).stream().map(ProductoResponse::de).toList();
     }
 
     @Transactional

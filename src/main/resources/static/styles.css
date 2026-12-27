@@ -82,6 +82,7 @@ button:disabled { cursor: wait; opacity: .6; }
 .barra { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: .75rem; }
 .barra h2 { margin-right: auto; }
 .barra input { flex: 0 1 280px; }
+.filtro input { min-height: 0; vertical-align: middle; }
 
 /* Tablas */
 .tabla { position: relative; overflow-x: auto; background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; }
@@ -121,6 +122,7 @@ legend { padding: 0 .4rem; font-weight: 550; }
 @media (max-width: 640px) {
     .resumen { grid-template-columns: 1fr 1fr; }
     .barra input { flex: 1 1 100%; order: 3; }
+    .filtro { order: 4; }
     .linea { grid-template-columns: 1fr 80px; }
     .linea button { grid-column: 1 / -1; }
 }

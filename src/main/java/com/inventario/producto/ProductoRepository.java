@@ -12,11 +12,12 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
     @Query("""
             select p from Producto p
-            where lower(p.codigo) like lower(concat('%', :texto, '%'))
-               or lower(p.nombre) like lower(concat('%', :texto, '%'))
+            where (lower(p.codigo) like lower(concat('%', :texto, '%'))
+                or lower(p.nombre) like lower(concat('%', :texto, '%')))
+              and (:soloStockBajo = false or p.stock <= p.stockMinimo)
             order by p.codigo
             """)
-    List<Producto> buscar(String texto);
+    List<Producto> buscar(String texto, boolean soloStockBajo);
 
     @Query("select count(p) from Producto p where p.stock <= p.stockMinimo")
     long contarConStockBajo();

@@ -99,12 +99,20 @@ async function cargarResumen() {
     $('#total-pendientes').textContent = r.despachosPendientes.toLocaleString('es-PA');
 }
 
+function rutaProductos() {
+    return '/productos?' + new URLSearchParams({
+        buscar: $('#buscar').value,
+        stockBajo: $('#solo-bajo').checked
+    });
+}
+
 async function cargarProductos() {
-    const texto = $('#buscar').value;
-    const lista = await api('/productos?buscar=' + encodeURIComponent(texto));
-    if (texto !== $('#buscar').value) {
-        return; // llegó tarde: el usuario ya escribió otra búsqueda
+    const ruta = rutaProductos();
+    const lista = await api(ruta);
+    if (ruta !== rutaProductos()) {
+        return; // llegó tarde: el usuario ya cambió la búsqueda o el filtro
     }
+    const hayFiltro = $('#buscar').value || $('#solo-bajo').checked;
     mostrarFilas($('#filas-productos'), lista.map((p) => fila(
         crear('td', p.codigo, 'codigo'),
         p.nombre,
@@ -113,7 +121,7 @@ async function cargarProductos() {
         crear('td', p.stockMinimo.toLocaleString('es-PA'), 'numero'),
         p.stockBajo ? crear('span', 'Stock bajo', 'etiqueta alerta') : crear('span', 'Disponible', 'etiqueta bien'),
         grupo(boton('Mover stock', () => abrirMovimiento(p)), boton('Editar', () => abrirProducto(p)))
-    )), texto ? 'Ningún producto coincide con la búsqueda.' : 'Aún no hay productos. Crea el primero.');
+    )), hayFiltro ? 'Ningún producto coincide con la búsqueda o el filtro.' : 'Aún no hay productos. Crea el primero.');
 }
 
 async function cargarDespachos() {
@@ -295,5 +303,7 @@ $('#buscar').addEventListener('input', () => {
     clearTimeout(espera);
     espera = setTimeout(() => cargarProductos().catch((e) => avisar(e.message, true)), 250);
 });
+
+$('#solo-bajo').addEventListener('change', () => cargarProductos().catch((e) => avisar(e.message, true)));
 
 cargarTodo();
