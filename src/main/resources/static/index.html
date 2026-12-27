@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventario y despachos</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="cabecera">
+    <h1>Inventario y despachos</h1>
+    <nav class="pestanas" aria-label="Secciones">
+        <button type="button" data-vista="inventario" aria-current="page">Inventario</button>
+        <button type="button" data-vista="despachos">Despachos</button>
+        <button type="button" data-vista="movimientos">Movimientos</button>
+    </nav>
+</header>
+
+<main>
+    <dl class="resumen">
+        <div><dt>Productos</dt><dd id="total-productos">–</dd></div>
+        <div><dt>Unidades en stock</dt><dd id="total-unidades">–</dd></div>
+        <div><dt>Con stock bajo</dt><dd id="total-bajo">–</dd></div>
+        <div><dt>Despachos pendientes</dt><dd id="total-pendientes">–</dd></div>
+    </dl>
+
+    <p id="aviso" class="aviso" role="status" hidden></p>
+
+    <section id="inventario" class="vista">
+        <div class="barra">
+            <h2>Inventario</h2>
+            <input id="buscar" type="search" placeholder="Buscar por código o nombre" aria-label="Buscar productos">
+            <button type="button" class="principal" data-abrir="dialogo-producto">Nuevo producto</button>
+        </div>
+        <div class="tabla">
+            <table>
+                <thead>
+                <tr><th>Código</th><th>Producto</th><th>Ubicación</th><th class="numero">Stock</th>
+                    <th class="numero">Mínimo</th><th>Estado</th><th><span class="oculto">Acciones</span></th></tr>
+                </thead>
+                <tbody id="filas-productos"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="despachos" class="vista" hidden>
+        <div class="barra">
+            <h2>Despachos</h2>
+            <button type="button" class="principal" data-abrir="dialogo-despacho">Nueva orden</button>
+        </div>
+        <div class="tabla">
+            <table>
+                <thead>
+                <tr><th>Orden</th><th>Cliente</th><th>Destino</th><th>Vía</th><th>Productos</th><th>Estado</th>
+                    <th><span class="oculto">Acciones</span></th></tr>
+                </thead>
+                <tbody id="filas-despachos"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="movimientos" class="vista" hidden>
+        <div class="barra"><h2>Últimos movimientos</h2></div>
+        <div class="tabla">
+            <table>
+                <thead>
+                <tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th class="numero">Cantidad</th>
+                    <th class="numero">Stock final</th><th>Motivo</th></tr>
+                </thead>
+                <tbody id="filas-movimientos"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<dialog id="dialogo-producto" aria-labelledby="titulo-producto">
+    <form method="dialog" id="form-producto">
+        <h2 id="titulo-producto">Nuevo producto</h2>
+        <label>Código <input name="codigo" required maxlength="40"></label>
+        <label>Nombre <input name="nombre" required maxlength="120"></label>
+        <label>Ubicación <input name="ubicacion" maxlength="40" placeholder="Ejemplo: A-01"></label>
+        <label>Stock mínimo <input name="stockMinimo" type="number" min="0" value="0" required></label>
+        <p class="error" role="alert" hidden></p>
+        <div class="acciones">
+            <button type="button" data-cerrar>Cancelar</button>
+            <button type="submit" class="principal">Guardar producto</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="dialogo-movimiento" aria-labelledby="titulo-movimiento">
+    <form method="dialog" id="form-movimiento">
+        <h2 id="titulo-movimiento">Mover stock</h2>
+        <label>Tipo
+            <select name="tipo">
+                <option value="ENTRADA">Entrada</option>
+                <option value="SALIDA">Salida</option>
+                <option value="MERMA">Merma</option>
+            </select>
+        </label>
+        <label>Cantidad <input name="cantidad" type="number" min="1" required></label>
+        <label>Motivo <input name="motivo" maxlength="200"></label>
+        <p class="error" role="alert" hidden></p>
+        <div class="acciones">
+            <button type="button" data-cerrar>Cancelar</button>
+            <button type="submit" class="principal">Registrar movimiento</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="dialogo-despacho" aria-labelledby="titulo-despacho">
+    <form method="dialog" id="form-despacho">
+        <h2 id="titulo-despacho">Nueva orden de despacho</h2>
+        <label>Cliente <input name="cliente" required maxlength="120"></label>
+        <label>Destino <input name="destino" required maxlength="120"></label>
+        <label>Vía
+            <select name="via">
+                <option value="LOCAL">Local</option>
+                <option value="TERRESTRE">Terrestre</option>
+                <option value="AEREA">Aérea</option>
+                <option value="MARITIMA">Marítima</option>
+            </select>
+        </label>
+        <fieldset>
+            <legend>Productos</legend>
+            <div id="lineas"></div>
+            <button type="button" id="agregar-linea">Agregar producto</button>
+        </fieldset>
+        <p class="error" role="alert" hidden></p>
+        <div class="acciones">
+            <button type="button" data-cerrar>Cancelar</button>
+            <button type="submit" class="principal">Crear orden</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
